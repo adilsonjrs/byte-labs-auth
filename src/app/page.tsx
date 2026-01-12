@@ -15,11 +15,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { LogOut, User, Settings, LayoutDashboard, Activity, CreditCard, DollarSign } from "lucide-react";
+import { useEffect } from "react";
 
 export default function Dashboard() {
   const router = useRouter();
 
+  useEffect(() => {
+    // Verificar se há autenticação
+    const isAuthenticated = localStorage.getItem("authenticated");
+    if (!isAuthenticated) {
+      router.push("/login");
+    }
+  }, [router]);
+
   const handleLogout = () => {
+    localStorage.removeItem("authenticated");
     router.push("/login");
   };
 

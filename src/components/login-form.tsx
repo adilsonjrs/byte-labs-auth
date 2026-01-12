@@ -27,6 +27,7 @@ export function LoginForm({
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
     if (email === "admin@mail.com" && password === "12345") {
+      localStorage.setItem("authenticated", "true")
       router.push("/")
     } else {
       alert("Credenciais inválidas! Tente admin@mail.com / 12345")
